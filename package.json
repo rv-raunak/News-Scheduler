@@ -1,0 +1,40 @@
+{
+  "name": "saas-software-news-scheduler",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first SaaS and software news collection scheduler",
+  "type": "module",
+  "engines": {
+    "node": ">=24.8.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json && node scripts/copy-schema.mjs",
+    "start": "node dist/src/index.js",
+    "db:init": "tsx src/init-db.ts",
+    "collect": "tsx src/collect-cli.ts",
+    "summarize": "tsx src/summarize-cli.ts",
+    "digest": "tsx src/digest-cli.ts",
+    "config:check": "tsx src/config-check.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "fastify": "^5.6.2",
+    "nodemailer": "^11.4.1",
+    "pino": "^10.1.0",
+    "rss-parser": "^3.13.0",
+    "three": "^0.188.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/nodemailer": "^8.0.2",
+    "@types/three": "^0.188.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.14"
+  }
+}
